@@ -97,6 +97,9 @@ function M.setup_autocmds()
       group = augroup,
       pattern = '*',
       callback = function()
+        if not require('llama.fim').is_eligible() then
+          return
+        end
         require('llama.fim').on_move()
       end,
     })
@@ -133,6 +136,10 @@ function M.setup_autocmds()
     group = augroup,
     pattern = '*',
     callback = function()
+      if not require('llama.fim').is_eligible() then
+        return
+      end
+
       if cfg.auto_fim and vim.fn.mode():match('^[iR]') then
         require('llama.fim').schedule_fim()
       end
@@ -151,6 +158,10 @@ function M.setup_autocmds()
     group = augroup,
     pattern = '*',
     callback = function()
+      if not require('llama.fim').is_eligible() then
+        return
+      end
+
       local cfg_inner = require('llama.config').get()
       local line = vim.fn.line('.')
       local max_y = vim.api.nvim_buf_line_count(0)
@@ -164,7 +175,11 @@ function M.setup_autocmds()
   vim.api.nvim_create_autocmd('BufWritePost', {
     group = augroup,
     pattern = '*',
-    callback = function()
+    callback = function(args)
+      if not require('llama.fim').is_eligible(tonumber(args.buf)) then
+        return
+      end
+
       local cfg_inner = require('llama.config').get()
       local line = vim.fn.line('.')
       local max_y = vim.api.nvim_buf_line_count(0)

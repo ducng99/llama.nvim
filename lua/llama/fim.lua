@@ -22,6 +22,16 @@ function M.get_ctx(bufnr)
   return state[bufnr]
 end
 
+-- FIM only applies to normal file buffers (buftype empty), so prompt windows
+-- (telescope, command line), terminals, quickfix and preview windows are excluded.
+function M.is_eligible(bufnr)
+  bufnr = bufnr or vim.api.nvim_get_current_buf()
+  if not vim.api.nvim_buf_is_valid(bufnr) then
+    return false
+  end
+  return vim.api.nvim_get_option_value('buftype', { buf = bufnr }) == ''
+end
+
 local function get_indent(str)
   local count = 0
   for i = 1, #str do
@@ -247,6 +257,9 @@ end
 
 function M.schedule_fim(bufnr)
   bufnr = bufnr or vim.api.nvim_get_current_buf()
+  if not M.is_eligible(bufnr) then
+    return
+  end
   local ctx = M.get_ctx(bufnr)
 
   cancel_inflight_job(ctx)
@@ -269,6 +282,10 @@ function M.trigger_fim(bufnr)
     return
   end
 
+  if not M.is_eligible(bufnr) then
+    return
+  end
+
   local mode = vim.fn.mode()
   if not (mode:match('^i') or mode:match('^ic') or mode:match('^ix')) then
     return
@@ -281,6 +298,10 @@ function M.fim_inline(is_auto, use_cache)
   local init = require('llama.init')
   if not init.is_enabled() then
     return ''
+  end
+
+  if not M.is_eligible() then
+    return false
   end
 
   local bufnr = vim.api.nvim_get_current_buf()

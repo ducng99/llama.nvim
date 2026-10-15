@@ -45,6 +45,31 @@ describe('llama.fim', function()
     assert.are.same({}, marks)
   end)
 
+  it('is_eligible is true for normal buffers and false for prompt buffers', function()
+    local file_bufnr = vim.api.nvim_create_buf(true, false)
+    assert.is_true(fim.is_eligible(file_bufnr))
+
+    local prompt_bufnr = vim.api.nvim_create_buf(false, true)
+    vim.api.nvim_set_option_value('buftype', 'nofile', { buf = prompt_bufnr })
+    assert.is_false(fim.is_eligible(prompt_bufnr))
+
+    vim.api.nvim_buf_delete(prompt_bufnr, { force = true })
+    vim.api.nvim_buf_delete(file_bufnr, { force = true })
+  end)
+
+  it('schedule_fim does not start a timer for prompt buffers', function()
+    local prompt_bufnr = vim.api.nvim_create_buf(false, true)
+    vim.api.nvim_set_option_value('buftype', 'nofile', { buf = prompt_bufnr })
+
+    fim.schedule_fim(prompt_bufnr)
+
+    local ctx = fim.get_ctx(prompt_bufnr)
+    assert.is_nil(ctx.debounce_timer)
+
+    fim.cleanup_buffer(prompt_bufnr)
+    vim.api.nvim_buf_delete(prompt_bufnr, { force = true })
+  end)
+
   local function wait_for_lines(bufnr, start_row, end_row, expected)
     local ok = vim.wait(500, function()
       local lines = vim.api.nvim_buf_get_lines(bufnr, start_row, end_row, false)
