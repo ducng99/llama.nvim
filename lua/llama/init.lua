@@ -34,6 +34,11 @@ end
 function M.init()
   require('llama.debug').log('llama.vim initializing ...')
 
+  if vim.fn.has('nvim-0.13') == 0 then
+    vim.notify('llama.vim requires Neovim 0.13+ (vim.net.request)', vim.log.levels.WARN)
+    return
+  end
+
   if vim.fn.executable('curl') == 0 then
     vim.notify('llama.vim requires the "curl" command to be available', vim.log.levels.WARN)
     return

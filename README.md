@@ -12,9 +12,9 @@ A rewrite of [llama.vim](https://github.com/ggml-org/llama.vim) with some from [
 
 ## Requirements
 
-- [Neovim](https://neovim.io/) >= 0.10
+- [Neovim](https://neovim.io/) >= 0.13
 - [llama.cpp](https://github.com/ggml-org/llama.cpp) server running with a FIM-capable model (e.g., CodeLlama, DeepSeek-Coder, Qwen2.5-Coder)
-- `curl` executable available in your `$PATH`
+- `curl` executable available in your `$PATH` (used internally by Neovim's `vim.net.request`)
 
 ## Installation
 
