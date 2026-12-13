@@ -2,10 +2,7 @@ local M = {}
 
 M.default = {
   endpoint_fim = 'http://127.0.0.1:8012/infill',
-  endpoint_inst = 'http://127.0.0.1:8012/v1/chat/completions',
   model_fim = '',
-  model_inst = '',
-  inst_extra_body = {},
   api_key = '',
   n_prefix = 256,
   n_suffix = 64,
@@ -39,21 +36,12 @@ M.default = {
     fim_accept_full = '',
     fim_accept_line = '',
     fim_accept_word = '',
-    inst_trigger = '',
-    inst_rerun = '',
-    inst_continue = '',
-    inst_accept = '',
-    inst_cancel = '',
     debug_toggle = '',
   },
 
   theme = {
     llama_hl_fim_hint = { fg = '#ff772f', ctermfg = 202 },
     llama_hl_fim_info = { fg = '#77ff2f', ctermfg = 119 },
-    llama_hl_inst_src = { bg = '#554433', ctermbg = 236 },
-    llama_hl_inst_virt_proc = { fg = '#77ff2f', ctermfg = 119 },
-    llama_hl_inst_virt_gen = { fg = '#77ff2f', ctermfg = 119 },
-    llama_hl_inst_virt_ready = { fg = '#ff772f', ctermfg = 202 },
   },
 }
 

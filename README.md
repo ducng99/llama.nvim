@@ -7,7 +7,6 @@ A rewrite of [llama.vim](https://github.com/ggml-org/llama.vim) with some from [
 ## Features
 
 - **Fill-in-the-Middle (FIM)** — Inline suggestions as you type, triggered automatically or on demand.
-- **Instruction-based editing** — Select code, describe what you want, and let the model rewrite it.
 - **Fully local** — Runs through your own llama.cpp server. No data leaves your machine.
 
 ## Requirements
@@ -54,7 +53,7 @@ use {
 
 2. Open Neovim and start typing. FIM suggestions appear automatically (if enabled).
 
-3. Accept a suggestion with `<Tab>` (default), or cycle through alternatives with `<M-]>` and `<M-[>`.
+3. No keymaps are set by default. Assign your own in `keymaps` (e.g. `fim_accept_full = "<Tab>"`) to accept a suggestion.
 
 ## Configuration
 
@@ -64,15 +63,9 @@ use {
 require("llama").setup({
   -- Server endpoints
   endpoint_fim  = "http://127.0.0.1:8012/infill",
-  endpoint_inst = "http://127.0.0.1:8012/v1/chat/completions",
 
   -- Model names (leave empty if not needed)
   model_fim  = "",
-  model_inst = "",
-
-  -- Extra body fields merged into the instruct request JSON
-  -- e.g. { temperature = 0.1, top_p = 0.95 }
-  inst_extra_body = {},
 
   -- Extra body fields merged into the FIM request JSON
   -- e.g. { temperature = 0.2, top_k = 20 }
@@ -123,11 +116,6 @@ require("llama").setup({
     fim_accept_full = "",
     fim_accept_line = "",
     fim_accept_word = "",
-    inst_trigger    = "",
-    inst_rerun      = "",
-    inst_continue   = "",
-    inst_accept     = "",
-    inst_cancel     = "",
     debug_toggle    = "",
   },
 
@@ -135,10 +123,6 @@ require("llama").setup({
   theme = {
     llama_hl_fim_hint        = { fg = "#ff772f", ctermfg = 202 },
     llama_hl_fim_info        = { fg = "#77ff2f", ctermfg = 119 },
-    llama_hl_inst_src        = { bg = "#554433", ctermbg = 236 },
-    llama_hl_inst_virt_proc  = { fg = "#77ff2f", ctermfg = 119 },
-    llama_hl_inst_virt_gen   = { fg = "#77ff2f", ctermfg = 119 },
-    llama_hl_inst_virt_ready = { fg = "#ff772f", ctermfg = 202 },
   },
 
   -- Startup
@@ -155,22 +139,13 @@ require("llama").setup({
 | `:LlamaEnable` | Enable FIM auto-suggestions |
 | `:LlamaDisable` | Disable FIM auto-suggestions |
 | `:LlamaToggle` | Toggle FIM on/off |
-| `:LlamaInstruct` | Open instruction-based editing prompt |
 | `:LlamaDebug` | Toggle debug logging |
-
-## Instruction-Based Editing
-
-1. Visually select a block of code.
-2. Run `:LlamaInstruct` (or your mapped key).
-3. Type your instruction (e.g., "refactor to use list comprehension").
-4. The model generates a diff or replacement.
 
 ## How It Works
 
 llama.nvim communicates with a local llama.cpp HTTP server using:
 
 - `/infill` endpoint for Fill-in-the-Middle predictions
-- `/v1/chat/completions` for instruction-based editing
 
 Context is built from open buffers, recently yanked text, and the current file. A ring buffer caches chunks for smarter prompts.
 

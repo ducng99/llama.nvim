@@ -2,7 +2,7 @@
 
 ## Project
 
-Neovim plugin (Lua) providing local LLM-assisted text completion via a llama.cpp server. Two modes: Fill-in-Middle (FIM) auto-suggest and instruction-based editing.
+Neovim plugin (Lua) providing local LLM-assisted text completion via a llama.cpp server. Fill-in-Middle (FIM) auto-suggest.
 
 ## Entry Points
 
@@ -13,7 +13,7 @@ Neovim plugin (Lua) providing local LLM-assisted text completion via a llama.cpp
 ## Configuration
 
 Config via `require('llama').setup({...})`.
-Default endpoints: `http://127.0.0.1:8012/infill` (FIM) and `http://127.0.0.1:8012/v1/chat/completions` (instruct).
+Default endpoints: `http://127.0.0.1:8012/infill` (FIM).
 Deprecated config keys are auto-renamed with a warning (see `renames` table in `config.lua`).
 
 ## Module Structure (`lua/llama/`)
@@ -23,7 +23,6 @@ Deprecated config keys are auto-renamed with a warning (see `renames` table in `
 | `init.lua` | Lifecycle: setup, enable/disable, autocmds, keymaps |
 | `config.lua` | Defaults, user config merge, deprecated key migration |
 | `fim.lua` | Fill-in-Middle suggestion logic |
-| `instruct.lua` | Instruction-based editing |
 | `http.lua` | HTTP requests to llama.cpp server |
 | `ring.lua` | Ring buffer for context chunks (open files, yanked text) |
 | `cache.lua` | Prompt caching |

@@ -24,9 +24,6 @@ function M.setup(opts)
   vim.api.nvim_create_user_command('LlamaToggleAutoFim', function()
     M.toggle_auto_fim()
   end, {})
-  vim.api.nvim_create_user_command('LlamaInstruct', function(opts)
-    require('llama.instruct').inst(opts.line1, opts.line2)
-  end, { range = true })
 
   require('llama.debug').setup()
 end
@@ -212,26 +209,6 @@ function M.enable()
     require('llama.debug').toggle()
   end, { silent = true })
 
-  keymaps_mod.set('v', cfg.keymaps.inst_trigger, function()
-    vim.cmd('LlamaInstruct')
-  end, { silent = true })
-
-  keymaps_mod.set('n', cfg.keymaps.inst_rerun, function()
-    require('llama.instruct').inst_rerun()
-  end, { silent = true })
-
-  keymaps_mod.set('n', cfg.keymaps.inst_continue, function()
-    require('llama.instruct').inst_continue()
-  end, { silent = true })
-
-  keymaps_mod.set('n', cfg.keymaps.inst_accept, function()
-    require('llama.instruct').inst_accept()
-  end, { silent = true })
-
-  keymaps_mod.set('n', cfg.keymaps.inst_cancel, function()
-    require('llama.instruct').inst_cancel()
-  end, { silent = true })
-
   M.setup_autocmds()
 
   pcall(require('llama.fim').fim_hide)
@@ -255,11 +232,6 @@ function M.disable()
 
   keymaps_mod.unset_keymap_if_exists('i', cfg.keymaps.fim_trigger, 0)
   keymaps_mod.del('n', cfg.keymaps.debug_toggle)
-  keymaps_mod.del('v', cfg.keymaps.inst_trigger)
-  keymaps_mod.del('n', cfg.keymaps.inst_rerun)
-  keymaps_mod.del('n', cfg.keymaps.inst_continue)
-  keymaps_mod.del('n', cfg.keymaps.inst_accept)
-  keymaps_mod.del('n', cfg.keymaps.inst_cancel)
 
   enabled = false
   require('llama.debug').log('plugin disabled')

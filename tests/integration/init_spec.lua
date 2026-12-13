@@ -38,7 +38,6 @@ describe('llama.init', function()
       'LlamaDisable',
       'LlamaToggle',
       'LlamaToggleAutoFim',
-      'LlamaInstruct',
       'LlamaDebugClear',
       'LlamaDebugToggle',
     }
